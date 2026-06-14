@@ -1,0 +1,16 @@
+[Unit]
+Description=BookFlow FastAPI backend
+After=network.target
+
+[Service]
+Type=simple
+User=bookflow
+Group=bookflow
+WorkingDirectory=/srv/bookflow/backend
+EnvironmentFile=/srv/bookflow/backend/.env
+ExecStart=/srv/bookflow/backend/.venv/bin/python -m uvicorn bookflow_core.main:app --host 127.0.0.1 --port 8000 --workers 2
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

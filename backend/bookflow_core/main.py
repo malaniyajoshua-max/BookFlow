@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from bookflow_core.api import routers
 from bookflow_core.ai.kernel.worker import start_ai_kernel_worker, stop_ai_kernel_worker
-from bookflow_core.core.config import project_root
+from bookflow_core.core.config import project_root, settings
 from bookflow_core.core.database import ensure_schema
 from bookflow_core.core.exceptions import BookFlowError
 from bookflow_core.services.overdue_scheduler import start_overdue_scheduler, stop_overdue_scheduler
@@ -44,7 +44,8 @@ def create_app() -> FastAPI:
     app.mount("/uploads", StaticFiles(directory=uploads_dir), name="uploads")
     app.add_middleware(
         CORSMiddleware,
-        allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1|\[::1\]):\d+$",
+        allow_origins=settings.cors_allow_origins,
+        allow_origin_regex=settings.cors_allow_origin_regex,
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],

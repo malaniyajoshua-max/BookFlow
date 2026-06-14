@@ -50,6 +50,10 @@ npm run dev
 
 默认 API 地址为 `/api`，本地联调可通过 `VITE_API_BASE_URL` 指向后端。
 
+## 线上部署
+
+线上运行需要配置后端密钥、CORS 白名单、前端生产 API 地址、反向代理和进程托管。参考 `docs/deployment.md`，并按需改写 `deploy/nginx/bookflow.conf.example` 与 `deploy/systemd/bookflow-backend.service.example`。
+
 ## AI 架构
 
 BookFlow AI 使用 OpenAI-compatible Chat Completions 接口。后端会先把多轮对话改写为独立请求 `standalone_request`，再让模型基于工具 schema 规划工具调用，最后基于工具结果生成回答。

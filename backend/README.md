@@ -48,9 +48,13 @@ GET /health
 ```text
 BOOKFLOW_DATABASE_URL=sqlite:///./data/bookflow.db
 BOOKFLOW_SECRET_KEY=replace-with-a-local-secret
+BOOKFLOW_CORS_ALLOW_ORIGINS=https://reader.bookflow.example.com,https://admin.bookflow.example.com
 BOOKFLOW_AI_ENGINE_BASE_URL=https://your-provider.example/v1
 BOOKFLOW_AI_ENGINE_API_KEY=replace-with-your-key
 BOOKFLOW_AI_ENGINE_NAME=your-model-name
+BOOKFLOW_SMTP_HOST=smtp.example.com
+BOOKFLOW_SMTP_USER=bookflow@example.com
+BOOKFLOW_SMTP_PASSWORD=replace-with-smtp-password-or-app-code
 ```
 
 ## HTTP 接口边界

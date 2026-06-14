@@ -1,0 +1,108 @@
+upstream bookflow_backend {
+    server 127.0.0.1:8000;
+}
+
+server {
+    listen 80;
+    server_name reader.bookflow.example.com;
+
+    root /srv/bookflow/frontend/user/dist;
+    index index.html;
+    client_max_body_size 20m;
+
+    location = /api {
+        return 308 /api/;
+    }
+
+    location /api/ {
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://bookflow_backend/;
+    }
+
+    location /uploads/ {
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://bookflow_backend;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+
+server {
+    listen 80;
+    server_name admin.bookflow.example.com;
+
+    root /srv/bookflow/frontend/bookflow-admin/dist;
+    index index.html;
+    client_max_body_size 20m;
+
+    location = /api {
+        return 308 /api/;
+    }
+
+    location /api/ {
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://bookflow_backend/;
+    }
+
+    location /uploads/ {
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://bookflow_backend;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+
+server {
+    listen 80;
+    server_name superadmin.bookflow.example.com;
+
+    root /srv/bookflow/frontend/bookflow_superadmin/dist;
+    index index.html;
+    client_max_body_size 20m;
+
+    location = /api {
+        return 308 /api/;
+    }
+
+    location /api/ {
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://bookflow_backend/;
+    }
+
+    location /uploads/ {
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://bookflow_backend;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
