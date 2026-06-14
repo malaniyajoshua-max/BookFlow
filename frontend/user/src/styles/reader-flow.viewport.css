@@ -1,0 +1,192 @@
+/* Final viewport-fit pass for remaining reader pages */
+.notification-page.user-flow-page {
+  padding-top: 20px;
+  padding-bottom: 18px;
+}
+
+.notification-page .flow-title {
+  margin-bottom: 12px;
+}
+
+.notification-page .flow-title h1 {
+  font-size: clamp(36px, 2.8vw, 46px);
+}
+
+.notification-page .flow-title p {
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.notification-tabs--refined {
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.notification-tabs--refined button {
+  min-height: 40px;
+  border-radius: 13px;
+  padding: 0 18px;
+}
+
+.notification-records-card {
+  min-height: 438px;
+  padding: 18px 22px 16px;
+}
+
+.notification-empty-zone {
+  min-height: 310px;
+}
+
+.notification-empty-zone .empty-state {
+  min-height: 172px;
+}
+
+.notification-overview-card {
+  min-height: 184px;
+  padding: 16px;
+}
+
+.notification-mini-stats {
+  gap: 8px;
+}
+
+.notification-mini-stats .stat-card {
+  min-height: 70px;
+  padding: 10px;
+}
+
+.notification-mini-stats .stat-card__icon {
+  width: 36px;
+  height: 36px;
+}
+
+.notification-mini-stats .stat-card p {
+  font-size: 12px;
+}
+
+.notification-mini-stats .stat-card strong {
+  font-size: 22px;
+}
+
+.notification-settings-card {
+  min-height: 152px;
+  padding: 16px;
+}
+
+.notification-settings-card .flow-side-empty .empty-state {
+  min-height: 86px;
+}
+
+.notification-actions-card {
+  min-height: 112px;
+  padding: 16px;
+}
+
+.quick-action-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.quick-action-grid button {
+  height: 32px;
+  font-size: 12px;
+}
+
+.profile-page--refined {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.profile-hero-card--refined {
+  min-height: 166px;
+  grid-template-columns: 128px minmax(0, 1fr) 238px;
+  gap: 22px;
+  margin-bottom: 12px;
+  padding: 20px 24px;
+}
+
+.profile-avatar--large,
+.profile-avatar--large img {
+  width: 104px;
+  height: 104px;
+}
+
+.profile-main--refined h1 {
+  font-size: 26px;
+}
+
+.profile-name-row {
+  margin-bottom: 12px;
+}
+
+.profile-main--refined dl {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 20px;
+}
+
+.profile-main dt {
+  font-size: 12px;
+}
+
+.profile-main dd {
+  margin-top: 3px;
+  font-size: 14px;
+}
+
+.credit-panel--refined {
+  min-height: 104px;
+  gap: 3px;
+  padding: 16px 18px;
+}
+
+.credit-panel--refined strong {
+  font-size: 30px;
+}
+
+.credit-panel--refined small {
+  font-size: 12px;
+}
+
+@media (max-width: 1399px) {
+  .notification-layout {
+    grid-template-columns: minmax(0, 1fr) 364px;
+  }
+
+  .profile-hero-card--refined {
+    grid-template-columns: 118px minmax(0, 1fr) 220px;
+  }
+
+}
+
+/* Final correction: keep notification quick actions inside 1536x864 viewport. */
+.notification-settings-card {
+  min-height: 118px;
+  padding: 14px 16px;
+}
+.notification-settings-card .flow-side-empty .empty-state {
+  min-height: 46px;
+  padding: 6px 10px;
+}
+.notification-settings-card .flow-side-empty .empty-state span,
+.notification-actions-card .empty-state span {
+  display: none;
+}
+.notification-settings-card .flow-side-empty .empty-state strong {
+  font-size: 13px;
+}
+.notification-settings-card .flow-side-empty .empty-state p {
+  font-size: 12px;
+}
+.notification-actions-card {
+  min-height: 96px;
+  padding: 14px 16px;
+}
+.notification-actions-card .flow-card-header {
+  margin-bottom: 8px;
+}
+.quick-action-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.quick-action-grid button:last-child {
+  display: none;
+}
